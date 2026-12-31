@@ -3,14 +3,55 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
-  <title>MIDNIGHT 2027 — For My Best Friends</title>
+  <title>Locked Until 12:00 AM ✨</title>
   <meta name="description" content="A secret rooftop New Year's Eve celebration, interactive firework festival, sky lanterns, polaroid wall, and friendship time capsule for 2027." />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@500;600;700&family=Fraunces:ital,opsz,wght@0,9..144,300..900;1,9..144,300..700&family=Plus+Jakarta+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="styles.css" />
 </head>
-<body class="locked">
+<body class="locked time-locked">
+  <!-- ==================== STRICT MIDNIGHT TIME-LOCK (ONLY VISIBLE BEFORE 12:00 AM) ==================== -->
+  <section id="timeLockScreen" class="timelock-screen" aria-label="Midnight Countdown Lock">
+    <div class="tl-stars" aria-hidden="true"></div>
+    <div class="tl-halo tl-halo-a" aria-hidden="true"></div>
+    <div class="tl-halo tl-halo-b" aria-hidden="true"></div>
+
+    <div class="tl-card">
+      <div class="tl-badge">
+        <span class="tl-dot"></span>
+        <span>LOCKED UNTIL 12:00 AM · JAN 1, 2027</span>
+      </div>
+
+      <p class="tl-eyebrow">shhh… no peeking yet</p>
+      <h1 class="tl-title">Opens at <em>Midnight</em></h1>
+
+      <div class="tl-clock" id="tlClock" aria-live="polite">
+        <div class="tl-unit" id="tlDaysWrap" hidden>
+          <span id="tlDays">00</span>
+          <label>DAYS</label>
+        </div>
+        <span class="tl-sep" id="tlDaysSep" hidden>:</span>
+        <div class="tl-unit">
+          <span id="tlHours">00</span>
+          <label>HRS</label>
+        </div>
+        <span class="tl-sep">:</span>
+        <div class="tl-unit">
+          <span id="tlMins">00</span>
+          <label>MIN</label>
+        </div>
+        <span class="tl-sep">:</span>
+        <div class="tl-unit">
+          <span id="tlSecs">00</span>
+          <label>SEC</label>
+        </div>
+      </div>
+
+      <p class="tl-note" id="tlNote">Everything unlocks automatically at 12:00 AM sharp ✨</p>
+    </div>
+  </section>
+
   <!-- Full-viewport live sky, fireworks, lanterns, confetti & water reflection canvas -->
   <canvas id="skyCanvas" aria-hidden="true"></canvas>
 
