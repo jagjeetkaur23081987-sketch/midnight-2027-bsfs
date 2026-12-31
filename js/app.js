@@ -32,7 +32,77 @@ let toastTimer = null;
 
 // Seed sky lanterns immediately so the opening sky feels alive
 sky.seedLanterns(state.wishes);
-sky.setAutoShow(true);
+
+// ==================== STRICT 12:00 AM IST TIME-LOCK ====================
+const UNLOCK_AT_MS = new Date('2027-01-01T00:00:00+05:30').getTime();
+const timeLockScreen = document.getElementById('timeLockScreen');
+const tlDaysWrap = document.getElementById('tlDaysWrap');
+const tlDaysSep = document.getElementById('tlDaysSep');
+const tlDays = document.getElementById('tlDays');
+const tlHours = document.getElementById('tlHours');
+const tlMins = document.getElementById('tlMins');
+const tlSecs = document.getElementById('tlSecs');
+const tlNote = document.getElementById('tlNote');
+
+let timeUnlocked = false;
+let timeLockTimer = null;
+
+function releaseTimeLock(autoGrandOpen = false) {
+  if (timeUnlocked) return;
+  timeUnlocked = true;
+  clearInterval(timeLockTimer);
+  document.body.classList.remove('time-locked');
+  document.title = `MIDNIGHT 2027 — For ${state.config.squadName}`;
+  sky.resize();
+  sky.setAutoShow(true);
+
+  if (autoGrandOpen) {
+    // Watching it strike 12:00 AM launches straight into the fireworks celebration!
+    setTimeout(() => {
+      unlockExperience();
+      triggerCrackerChain(18);
+    }, 350);
+  }
+}
+
+function tickTimeLock() {
+  const diff = UNLOCK_AT_MS - Date.now();
+  if (diff <= 0) {
+    // If they waited for midnight live, auto-celebrate; if arriving later, show the ignition gate
+    const waitedLive = timeLockTimer !== null;
+    releaseTimeLock(waitedLive);
+    return;
+  }
+
+  const days = Math.floor(diff / 86400000);
+  const hours = Math.floor((diff % 86400000) / 3600000);
+  const mins = Math.floor((diff % 3600000) / 60000);
+  const secs = Math.floor((diff % 60000) / 1000);
+
+  const showDays = days > 0;
+  tlDaysWrap.hidden = !showDays;
+  tlDaysSep.hidden = !showDays;
+  tlDays.textContent = String(days).padStart(2, '0');
+  tlHours.textContent = String(hours).padStart(2, '0');
+  tlMins.textContent = String(mins).padStart(2, '0');
+  tlSecs.textContent = String(secs).padStart(2, '0');
+
+  if (diff <= 60000) {
+    timeLockScreen.classList.add('is-final-minute');
+    tlNote.textContent = diff <= 10000 ? 'GET READY… CELEBRATION INCOMING!! 🎆' : 'Final minute! Turn your sound ON right now 🔊';
+  } else {
+    timeLockScreen.classList.remove('is-final-minute');
+  }
+}
+
+// Run immediately before showing anything
+if (Date.now() >= UNLOCK_AT_MS) {
+  releaseTimeLock(false);
+} else {
+  document.title = 'Locked Until 12:00 AM ✨';
+  tickTimeLock();
+  timeLockTimer = setInterval(tickTimeLock, 250);
+}
 
 function showToast(message) {
   toastBanner.textContent = message;
@@ -51,7 +121,9 @@ function applyPersonalization() {
   document.getElementById('letterSalutation').textContent = `Dear ${squadName},`;
   document.getElementById('letterBody').textContent = letter;
   document.getElementById('letterSign').textContent = `— ${fromName}`;
-  document.title = `MIDNIGHT 2027 — For ${squadName}`;
+  if (timeUnlocked) {
+    document.title = `MIDNIGHT 2027 — For ${squadName}`;
+  }
 }
 
 applyPersonalization();
@@ -170,7 +242,7 @@ document.querySelectorAll('[data-goto]').forEach((btn) => {
 document.getElementById('brandBtn').addEventListener('click', () => gotoScene('sky'));
 
 // ==================== LIVE COUNTDOWN TO 2027 ====================
-const TARGET_MIDNIGHT = new Date('2027-01-01T00:00:00');
+const TARGET_MIDNIGHT = new Date('2027-01-01T00:00:00+05:30');
 let midnightTriggered = false;
 
 function pad(n) {
@@ -673,6 +745,7 @@ document.getElementById('whatsappShareBtn').addEventListener('click', async () =
 
 // ==================== KEYBOARD SHORTCUTS ====================
 window.addEventListener('keydown', (e) => {
+  if (!timeUnlocked) return;
   const tag = document.activeElement?.tagName;
   if (tag === 'INPUT' || tag === 'TEXTAREA') return;
 
