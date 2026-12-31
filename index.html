@@ -1,0 +1,487 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>MIDNIGHT 2027 — For My Best Friends</title>
+  <meta name="description" content="A secret rooftop New Year's Eve celebration, interactive firework festival, sky lanterns, polaroid wall, and friendship time capsule for 2027." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@500;600;700&family=Fraunces:ital,opsz,wght@0,9..144,300..900;1,9..144,300..700&family=Plus+Jakarta+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body class="locked">
+  <!-- Full-viewport live sky, fireworks, lanterns, confetti & water reflection canvas -->
+  <canvas id="skyCanvas" aria-hidden="true"></canvas>
+
+  <!-- Subtle film grain overlay for rich editorial texture -->
+  <div class="grain-overlay" aria-hidden="true"></div>
+
+  <!-- Midnight 3-2-1 Cinematic Countdown Overlay -->
+  <div id="midnightOverlay" class="midnight-overlay" aria-hidden="true">
+    <div class="midnight-ring"></div>
+    <div id="midnightNumber" class="midnight-number">3</div>
+    <div id="midnightSub" class="midnight-sub">Get ready, legends...</div>
+  </div>
+
+  <!-- Cracker Chain Interactive Stage (shows when Cracker mode active or triggered) -->
+  <div id="crackerStage" class="cracker-stage" aria-hidden="true"></div>
+
+  <!-- Flash illumination overlay for grand bursts -->
+  <div id="skyFlash" class="sky-flash" aria-hidden="true"></div>
+
+  <!-- ==================== OPENING CURTAIN / IGNITION GATE ==================== -->
+  <section id="gateOverlay" class="gate-overlay" aria-label="Opening Invitation">
+    <div class="gate-glow gate-glow-a"></div>
+    <div class="gate-glow gate-glow-b"></div>
+
+    <div class="gate-card">
+      <div class="gate-ticket-top">
+        <span class="gate-pill">SECRET ROOFTOP INVITE · NO. 2027</span>
+        <span class="gate-pill gate-pill-live"><span class="live-dot"></span>DEC 31, 2026</span>
+      </div>
+
+      <p class="gate-handwriting" id="gateFromLine">from your favorite chaotic human</p>
+      <h1 class="gate-title">
+        Midnight <span class="title-italic">with</span>
+        <span class="title-gold" id="gateSquadName">Best Friends</span>
+      </h1>
+      <p class="gate-subtitle">
+        A private sky full of fireworks, crackling red patakas, floating lanterns, scratch-off truths &amp; a midnight toast — crafted just for us.
+      </p>
+
+      <!-- Hold to ignite fuse button -->
+      <div class="ignite-wrapper">
+        <button id="igniteBtn" class="ignite-btn" type="button" aria-label="Hold to light the fuse and enter">
+          <svg class="ignite-progress" viewBox="0 0 160 160" aria-hidden="true">
+            <circle class="ignite-track" cx="80" cy="80" r="72"></circle>
+            <circle id="igniteArc" class="ignite-arc" cx="80" cy="80" r="72"></circle>
+          </svg>
+          <span class="ignite-inner">
+            <span class="ignite-spark" id="igniteSpark">✦</span>
+            <span class="ignite-label" id="igniteLabel">HOLD TO<br />IGNITE</span>
+          </span>
+        </button>
+        <div class="ignite-hint">Hold for 1.2s — or <button id="quickEnterBtn" class="link-btn" type="button">tap to enter</button></div>
+      </div>
+
+      <div class="gate-footer">
+        <span>🔊 Turn sound on for real crackles &amp; booms</span>
+        <span>·</span>
+        <button id="gateSoundBtn" class="gate-sound-toggle" type="button">Sound: ON</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== TOP FLOATING HUD ==================== -->
+  <header class="hud-top" id="hudTop">
+    <button class="brand-badge" id="brandBtn" type="button" title="Jump to Fireworks Sky">
+      <span class="brand-star">✦</span>
+      <span class="brand-text">MIDNIGHT <em>’27</em></span>
+    </button>
+
+    <div class="hud-actions">
+      <button id="ambientBtn" class="hud-chip" type="button" title="Toggle Midnight Ambient Music (A)">
+        <span class="chip-icon" id="ambientIcon">♫</span>
+        <span class="chip-label">Vibe</span>
+      </button>
+      <button id="soundBtn" class="hud-chip is-active" type="button" title="Toggle Sound Effects (M)">
+        <span class="chip-icon" id="soundIcon">🔊</span>
+        <span class="chip-label">SFX</span>
+      </button>
+      <button id="customizeBtn" class="hud-chip hud-chip-gold" type="button" title="Personalize for Your BSFs">
+        <span class="chip-icon">✎</span>
+        <span class="chip-label">Customize &amp; Share</span>
+      </button>
+    </div>
+  </header>
+
+  <!-- ==================== MAIN SCENE VIEWPORT ==================== -->
+  <main id="sceneViewport" class="scene-viewport">
+
+    <!-- SCENE 1: HERO COUNTDOWN & INTERACTIVE FIREWORKS ARENA -->
+    <section class="scene is-active" data-scene="sky" id="scene-sky" aria-label="Rooftop Fireworks Arena">
+      <div class="hero-content">
+        <div class="hero-eyebrow" id="heroEyebrow">
+          <span>✨ TO <strong id="heroSquadName">MY RIDE-OR-DIES</strong></span>
+          <span class="dot-sep">•</span>
+          <span id="heroFromTag">WITH LOVE FROM ME</span>
+        </div>
+
+        <h1 class="hero-title" id="heroTitle">
+          Happy New Year
+          <span class="hero-year-row">
+            <span class="hero-year-glow">2027</span>
+          </span>
+        </h1>
+
+        <p class="hero-sub" id="heroSub">
+          Click anywhere in the sky to launch fireworks, drag to write with sparklers, or drop a crackling red cracker chain.
+        </p>
+
+        <!-- Live Countdown -->
+        <div class="countdown-card" id="countdownCard">
+          <div class="cd-status" id="cdStatus">COUNTING DOWN TO MIDNIGHT 2027</div>
+          <div class="cd-grid" id="cdGrid">
+            <div class="cd-cell"><span id="cdDays">00</span><label>DAYS</label></div>
+            <div class="cd-colon">:</div>
+            <div class="cd-cell"><span id="cdHours">00</span><label>HRS</label></div>
+            <div class="cd-colon">:</div>
+            <div class="cd-cell"><span id="cdMins">00</span><label>MIN</label></div>
+            <div class="cd-colon">:</div>
+            <div class="cd-cell"><span id="cdSecs">00</span><label>SEC</label></div>
+          </div>
+        </div>
+
+        <!-- Primary Action Buttons -->
+        <div class="hero-cta-row">
+          <button id="simulateMidnightBtn" class="btn-primary" type="button">
+            <span>🎆</span> Trigger Midnight 00:00
+          </button>
+          <button id="dropCrackerBtn" class="btn-crimson" type="button">
+            <span>🧨</span> Light Cracker Chain
+          </button>
+          <button id="spellNameBtn" class="btn-glass" type="button">
+            <span>✍️</span> Spell Our Name
+          </button>
+        </div>
+      </div>
+
+      <!-- Subtle Interactive Firework Arsenal Bar (bottom of Sky Scene) -->
+      <div class="arsenal-bar" role="toolbar" aria-label="Firework modes">
+        <button class="mode-btn is-active" data-mode="chrysanthemum" type="button" title="Classic bursting chrysanthemum fireworks">
+          <span class="mode-emoji">🎆</span>
+          <span class="mode-name">Burst</span>
+        </button>
+        <button class="mode-btn" data-mode="heart" type="button" title="Heart-shaped sky bursts for the BSFs">
+          <span class="mode-emoji">💖</span>
+          <span class="mode-name">Heart</span>
+        </button>
+        <button class="mode-btn" data-mode="willow" type="button" title="Golden weeping willow cascades">
+          <span class="mode-emoji">✨</span>
+          <span class="mode-name">Willow</span>
+        </button>
+        <button class="mode-btn" data-mode="sparkler" type="button" title="Click and drag to draw with golden sparklers">
+          <span class="mode-emoji">🪄</span>
+          <span class="mode-name">Sparkler</span>
+        </button>
+        <button class="mode-btn" data-mode="saturn" type="button" title="Double ring cosmic bursts">
+          <span class="mode-emoji">🪐</span>
+          <span class="mode-name">Ring</span>
+        </button>
+        <span class="arsenal-divider" aria-hidden="true"></span>
+        <button class="mode-btn mode-btn-finale" id="finaleBtn" type="button" title="Launch Grand Finale Barrage (F)">
+          <span class="mode-emoji">🔥</span>
+          <span class="mode-name">Finale</span>
+        </button>
+      </div>
+
+      <div class="sky-hint">Click/Tap sky to fire · Press <kbd>Space</kbd> for bursts · <kbd>F</kbd> for Finale</div>
+    </section>
+
+    <!-- SCENE 2: 2026 -> 2027 POLAROID MEMORY WALL -->
+    <section class="scene" data-scene="memories" id="scene-memories" aria-label="Polaroid Memory Wall">
+      <div class="scene-inner">
+        <div class="section-header">
+          <span class="section-kicker">CHAPTER 02 · TEASING, LAUGHS &amp; TEA</span>
+          <h2 class="section-title">The <em>Iconic</em> Polaroid Wall</h2>
+          <p class="section-desc">
+            All 9 memories — cropped clean &amp; framed upright. Tap any photo to flip it for the teasing, playful beatings, jokes, and hot tea behind it!
+          </p>
+        </div>
+
+        <div class="fairy-line" aria-hidden="true">
+          <span class="bulb b1"></span><span class="bulb b2"></span><span class="bulb b3"></span>
+          <span class="bulb b4"></span><span class="bulb b5"></span><span class="bulb b6"></span>
+          <span class="bulb b7"></span><span class="bulb b8"></span><span class="bulb b9"></span>
+        </div>
+
+        <div class="polaroid-grid" id="polaroidGrid">
+          <!-- Populated dynamically by app.js -->
+        </div>
+
+        <div class="scene-footer-cta">
+          <button class="btn-glass" data-goto="lanterns" type="button">Release a 2027 Wish Lantern →</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- SCENE 3: WISH SKY LANTERNS -->
+    <section class="scene" data-scene="lanterns" id="scene-lanterns" aria-label="Sky Lantern Wish Ritual">
+      <div class="scene-inner scene-inner-narrow">
+        <div class="section-header">
+          <span class="section-kicker">CHAPTER 03 · LIGHT UP THE SKY</span>
+          <h2 class="section-title">Release a <em>2027</em> Lantern</h2>
+          <p class="section-desc">
+            Send a wish, manifestation, or unhinged goal floating into our shared midnight sky. It stays glowing right above the skyline.
+          </p>
+        </div>
+
+        <form id="lanternForm" class="lantern-panel">
+          <div class="lantern-preview-wrap">
+            <div class="lantern-preview" id="lanternPreview" data-color="amber">
+              <div class="lantern-rim"></div>
+              <div class="lantern-body">
+                <span id="lanternPreviewEmoji" class="lantern-emoji">✨</span>
+                <span id="lanternPreviewText" class="lantern-snippet">More trips &amp; less stress</span>
+              </div>
+              <div class="lantern-flame"></div>
+            </div>
+          </div>
+
+          <div class="lantern-controls">
+            <div class="field-group">
+              <label for="wishInput">Your 2027 wish for the squad</label>
+              <input id="wishInput" type="text" maxlength="68" placeholder="e.g. Finally taking that Goa/Europe trip together!" required />
+            </div>
+
+            <div class="field-row">
+              <div class="field-group">
+                <label for="wishAuthor">Signed by</label>
+                <input id="wishAuthor" type="text" maxlength="20" placeholder="Your name" />
+              </div>
+              <div class="field-group">
+                <label>Glow hue</label>
+                <div class="color-dots" id="lanternColors">
+                  <button type="button" class="cdot is-active" data-color="amber" aria-label="Warm Amber"></button>
+                  <button type="button" class="cdot" data-color="rose" aria-label="Rose Gold"></button>
+                  <button type="button" class="cdot" data-color="peach" aria-label="Sunset Peach"></button>
+                  <button type="button" class="cdot" data-color="pearl" aria-label="Moonlight Pearl"></button>
+                  <button type="button" class="cdot" data-color="mint" aria-label="Aurora Mint"></button>
+                </div>
+              </div>
+            </div>
+
+            <div class="emoji-row" id="lanternEmojis">
+              <button type="button" class="echip is-active" data-emoji="✨">✨</button>
+              <button type="button" class="echip" data-emoji="✈️">✈️</button>
+              <button type="button" class="echip" data-emoji="🥂">🥂</button>
+              <button type="button" class="echip" data-emoji="💰">💰</button>
+              <button type="button" class="echip" data-emoji="🫶">🫶</button>
+              <button type="button" class="echip" data-emoji="🔥">🔥</button>
+              <button type="button" class="echip" data-emoji="🌙">🌙</button>
+              <button type="button" class="echip" data-emoji="🎉">🎉</button>
+            </div>
+
+            <button class="btn-primary btn-full" type="submit">
+              <span>🏮</span> Light &amp; Release into the Sky
+            </button>
+          </div>
+        </form>
+
+        <div class="lantern-log" id="lanternLog">
+          <div class="lantern-log-header">
+            <span>Floating in our sky right now (<strong id="lanternCount">0</strong>)</span>
+            <button id="burstLanternsBtn" class="link-btn" type="button">Release 3 bonus lanterns</button>
+          </div>
+          <div class="wish-pills" id="wishPills"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SCENE 4: GOLD FOIL SCRATCH-OFF SUPERLATIVES -->
+    <section class="scene" data-scene="awards" id="scene-awards" aria-label="Scratch-Off Friendship Awards">
+      <div class="scene-inner">
+        <div class="section-header">
+          <span class="section-kicker">CHAPTER 04 · TOTALLY SCIENTIFIC</span>
+          <h2 class="section-title">Scratch-Off <em>Awards</em></h2>
+          <p class="section-desc">
+            Scratch the holographic gold foil with your mouse or finger to reveal this year's official best-friend superlatives.
+          </p>
+        </div>
+
+        <div class="scratch-toolbar">
+          <span class="scratch-progress-pill">Revealed: <strong id="scratchCount">0</strong> / <strong id="scratchTotal">4</strong></span>
+          <button id="revealAllBtn" class="link-btn" type="button">Reveal all</button>
+          <button id="resetScratchBtn" class="link-btn" type="button">Re-foil cards</button>
+        </div>
+
+        <div class="scratch-grid" id="scratchGrid">
+          <!-- Populated dynamically by app.js + scratch.js -->
+        </div>
+      </div>
+    </section>
+
+    <!-- SCENE 5: CHAMPAGNE TOAST, FRIENDSHIP PACT & FINALE -->
+    <section class="scene" data-scene="toast" id="scene-toast" aria-label="Midnight Toast and 2027 Pact">
+      <div class="scene-inner scene-inner-narrow">
+        <div class="section-header">
+          <span class="section-kicker">CHAPTER 05 · RAISING A GLASS</span>
+          <h2 class="section-title">The Midnight <em>Toast</em></h2>
+          <p class="section-desc">
+            Click to clink glasses, pop the confetti cannons, and lock in our official 2027 friendship pact.
+          </p>
+        </div>
+
+        <!-- Animated Clinking Glasses Stage -->
+        <div class="toast-stage" id="toastStage">
+          <div class="toast-halo"></div>
+          <div class="coupe-wrap coupe-left" id="coupeLeft">
+            <svg viewBox="0 0 110 170" class="coupe-svg" aria-hidden="true">
+              <defs>
+                <linearGradient id="champGrad1" x1="0" y1="0" x2="0" y2="1">
+                  <stop offset="0%" stop-color="#ffeaa7" stop-opacity="0.95" />
+                  <stop offset="100%" stop-color="#f5a623" stop-opacity="0.72" />
+                </linearGradient>
+              </defs>
+              <path d="M18 32 Q55 82 92 32 Z" fill="url(#champGrad1)" />
+              <path d="M14 24 C14 78, 96 78, 96 24 Z" fill="rgba(255,255,255,0.1)" stroke="rgba(255,244,214,0.85)" stroke-width="2.5" />
+              <ellipse cx="55" cy="24" rx="41" ry="7" fill="rgba(255,255,255,0.14)" stroke="rgba(255,244,214,0.9)" stroke-width="2" />
+              <circle cx="42" cy="36" r="2.2" fill="#fff7d6" />
+              <circle cx="58" cy="44" r="1.8" fill="#fff7d6" />
+              <circle cx="67" cy="34" r="2.6" fill="#fff7d6" />
+              <rect x="52" y="65" width="6" height="84" rx="3" fill="rgba(255,244,214,0.75)" />
+              <ellipse cx="55" cy="150" rx="28" ry="6" fill="rgba(255,244,214,0.65)" />
+            </svg>
+          </div>
+          <div class="clink-burst" id="clinkBurst">✦</div>
+          <div class="coupe-wrap coupe-right" id="coupeRight">
+            <svg viewBox="0 0 110 170" class="coupe-svg" aria-hidden="true">
+              <defs>
+                <linearGradient id="champGrad2" x1="0" y1="0" x2="0" y2="1">
+                  <stop offset="0%" stop-color="#ffd1dc" stop-opacity="0.92" />
+                  <stop offset="100%" stop-color="#ff7b8a" stop-opacity="0.72" />
+                </linearGradient>
+              </defs>
+              <path d="M18 32 Q55 82 92 32 Z" fill="url(#champGrad2)" />
+              <path d="M14 24 C14 78, 96 78, 96 24 Z" fill="rgba(255,255,255,0.1)" stroke="rgba(255,244,214,0.85)" stroke-width="2.5" />
+              <ellipse cx="55" cy="24" rx="41" ry="7" fill="rgba(255,255,255,0.14)" stroke="rgba(255,244,214,0.9)" stroke-width="2" />
+              <circle cx="44" cy="35" r="2" fill="#fff7d6" />
+              <circle cx="56" cy="43" r="2.4" fill="#fff7d6" />
+              <circle cx="66" cy="33" r="1.8" fill="#fff7d6" />
+              <rect x="52" y="65" width="6" height="84" rx="3" fill="rgba(255,244,214,0.75)" />
+              <ellipse cx="55" cy="150" rx="28" ry="6" fill="rgba(255,244,214,0.65)" />
+            </svg>
+          </div>
+          <div class="toast-counter" id="toastCounter">Cheers count: <strong id="cheersCount">0</strong></div>
+        </div>
+
+        <div class="toast-actions">
+          <button id="clinkBtn" class="btn-primary btn-lg" type="button">
+            <span>🥂</span> CLINK &amp; CHEERS TO 2027!
+          </button>
+          <button id="confettiBtn" class="btn-glass" type="button">
+            <span>🎊</span> Confetti Cannon
+          </button>
+        </div>
+
+        <!-- Heartfelt Note Letter -->
+        <article class="love-letter">
+          <div class="letter-stamp">EST. FOREVER</div>
+          <p class="letter-salutation" id="letterSalutation">Dear Besties,</p>
+            <p class="letter-body" id="letterBody">
+              Thank you for every teasing session, playful beating, awful joke, endless belly laugh, and every single drop of hot tea we spilled this year. If 2026 was a movie, you were literally the whole soundtrack and the comedy relief. Here's to louder laughs, spicier gossip, bolder risks, and making 2027 our absolute peak era together.
+            </p>
+          <p class="letter-sign" id="letterSign">— Always in your corner</p>
+        </article>
+
+        <!-- 2027 Friendship Pact -->
+        <div class="pact-card">
+          <div class="pact-header">
+            <h3>Our Official 2027 Pact</h3>
+            <span class="pact-badge" id="pactBadge">0 / 5 locked</span>
+          </div>
+          <ul class="pact-list" id="pactList"></ul>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- ==================== FLOATING BOTTOM NAVIGATION DOCK ==================== -->
+  <nav class="nav-dock" id="navDock" aria-label="Celebration Chapters">
+    <button class="dock-btn is-active" data-goto="sky" type="button">
+      <span class="dock-icon">🎆</span>
+      <span class="dock-label">Sky</span>
+    </button>
+    <button class="dock-btn" data-goto="memories" type="button">
+      <span class="dock-icon">📸</span>
+      <span class="dock-label">Memories</span>
+    </button>
+    <button class="dock-btn" data-goto="lanterns" type="button">
+      <span class="dock-icon">🏮</span>
+      <span class="dock-label">Lanterns</span>
+    </button>
+    <button class="dock-btn" data-goto="awards" type="button">
+      <span class="dock-icon">✨</span>
+      <span class="dock-label">Awards</span>
+    </button>
+    <button class="dock-btn" data-goto="toast" type="button">
+      <span class="dock-icon">🥂</span>
+      <span class="dock-label">Toast</span>
+    </button>
+  </nav>
+
+  <!-- ==================== CUSTOMIZE & SHARE MODAL ==================== -->
+  <div id="customModal" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="modalTitle" hidden>
+    <div class="modal-card">
+      <div class="modal-header">
+        <div>
+          <span class="section-kicker">MAKE IT PERSONAL</span>
+          <h2 id="modalTitle">Customize &amp; Send to Your BSFs</h2>
+        </div>
+        <button id="closeModalBtn" class="modal-close" type="button" aria-label="Close">✕</button>
+      </div>
+
+      <div class="modal-tabs" role="tablist">
+        <button class="mtab is-active" data-tab="names" type="button">Names &amp; Letter</button>
+        <button class="mtab" data-tab="photos" type="button">Polaroid Pics</button>
+        <button class="mtab" data-tab="share" type="button">Share Link</button>
+      </div>
+
+      <div class="modal-body">
+        <!-- Tab 1: Names & Letter -->
+        <div class="mtab-panel is-active" data-panel="names">
+          <div class="field-row">
+            <div class="field-group">
+              <label for="cfgSquad">Squad / Best Friends Name</label>
+              <input id="cfgSquad" type="text" maxlength="32" placeholder="e.g. The Chaotic Four" />
+            </div>
+            <div class="field-group">
+              <label for="cfgFrom">Your Name (From)</label>
+              <input id="cfgFrom" type="text" maxlength="24" placeholder="e.g. Sukh" />
+            </div>
+          </div>
+          <div class="field-group">
+            <label for="cfgSkyWord">Word to Spell in Fireworks</label>
+            <input id="cfgSkyWord" type="text" maxlength="12" placeholder="e.g. BESTIES" />
+          </div>
+          <div class="field-group">
+            <label for="cfgLetter">Heartfelt New Year Letter</label>
+            <textarea id="cfgLetter" rows="4" maxlength="500"></textarea>
+          </div>
+          <div class="modal-actions-row">
+            <button id="saveCustomBtn" class="btn-primary" type="button">Save Changes ✨</button>
+            <button id="resetCustomBtn" class="btn-glass" type="button">Reset Defaults</button>
+          </div>
+        </div>
+
+        <!-- Tab 2: Upload Polaroid Photos -->
+        <div class="mtab-panel" data-panel="photos">
+          <p class="panel-hint">Upload your real squad photos right into the Polaroid wall (kept privately inside your browser).</p>
+          <div class="photo-edit-list" id="photoEditList"></div>
+        </div>
+
+        <!-- Tab 3: Shareable Link -->
+        <div class="mtab-panel" data-panel="share">
+          <p class="panel-hint">Generate a custom link that automatically loads your squad's name, your name, and your letter when your BSFs open it!</p>
+          <div class="share-box">
+            <input id="shareLinkInput" type="text" readonly />
+            <button id="copyShareBtn" class="btn-primary" type="button">Copy Link</button>
+          </div>
+          <div class="share-preview-note">
+            <span>💡</span> Tip: After copying, send it in your group chat right before midnight and tell them to turn sound ON &amp; hold the fuse button!
+          </div>
+          <button id="whatsappShareBtn" class="btn-glass btn-full" type="button">
+            📲 Open Share Sheet / WhatsApp Message
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast feedback -->
+  <div id="toastBanner" class="toast-banner" role="status" aria-live="polite"></div>
+
+  <script type="module" src="js/app.js"></script>
+</body>
+</html>
